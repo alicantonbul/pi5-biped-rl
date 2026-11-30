@@ -2,7 +2,10 @@
 
 # Pi 5 Bipedal Robot — DRL Hareket (Locomotion) Laboratuvarı
 
-Özel tasarım 10-DoF (10 serbestlik dereceli) bipedal bir robot için uçtan uca Derin Pekiştirmeli Öğrenme (**MuJoCo + Gymnasium + Stable-Baselines3 PPO**) geliştirme deposu. Tüm eğitimler **Raspberry Pi 5 (4 GB RAM, Ubuntu 24.04 Server)** üzerinde ekransız (headless) olarak koşturulur ve Ubuntu Masaüstü istasyonunda 3D olarak değerlendirilir.
+## Proje Özeti
+Bu depo, sıfırdan geliştirilen 10 eklemli iki bacaklı (bipedal) bir robota yürümeyi ve dengede kalmayı öğretme sürecinin açık mühendislik günlüğüdür. Geleneksel robotikte her eklemin açısı ve adım sırası mühendis tarafından elle kodlanırken, bu projede **Derin Pekiştirmeli Öğrenme (DRL)** yaklaşımı kullanılıyor: robot, fizik kurallarının birebir işlediği sanal bir simülasyon ortamında (MuJoCo) yüz binlerce kez yürümeyi deneyerek, düşerek ve dengede kaldığı her an puan toplayarak kendi yürüme reflekslerini sıfırdan öğreniyor.
+
+Projenin bir diğer ayırt edici yanı, yapay zeka eğitimlerinin büyük sunucu ekran kartları yerine, ileride robotun üzerinde taşınacak olan 4 GB RAM'li **Raspberry Pi 5** üzerinde gerçekleştirilmesidir. Bu depo yalnızca bitmiş bir sonucu değil, gerçek Ar-Ge sürecini adım adım belgeler: ilk aşamada (v1) standart kurallarla eğitilen robot yüksek puan almak için kural açığı bulup tek ayak üzerinde sekmeyi (*ödül sömürüsü*) seçti; sıradaki aşamalarda bu davranışı özel ödül tasarımıyla doğal yürüyüşe dönüştürüp ardından kendi 3 boyutlu bipedal robot modelimize ve gerçek donanıma aktarıyoruz.
 
 ## Proje Yol Haritası
 - [x] **01a — Pi 5 Donanım Testi ve Ödül Sömürüsü Referansı (`Walker2d-v5`)**: Pi 5 üzerinde 4 çekirdekli headless PPO hattı ve tek ayakla zıplama (reward hacking) analizi.
