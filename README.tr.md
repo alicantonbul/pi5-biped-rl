@@ -7,6 +7,12 @@ Bu depo, sıfırdan geliştirilen 10 eklemli iki bacaklı (bipedal) bir robota y
 
 Projenin bir diğer ayırt edici yanı, yapay zeka eğitimlerinin büyük sunucu ekran kartları yerine, ileride robotun üzerinde taşınacak olan 4 GB RAM'li **Raspberry Pi 5** üzerinde gerçekleştirilmesidir. Bu depo yalnızca bitmiş bir sonucu değil, gerçek Ar-Ge sürecini adım adım belgeler: ilk aşamada (v1) standart kurallarla eğitilen robot yüksek puan almak için kural açığı bulup tek ayak üzerinde sekmeyi (*ödül sömürüsü*) seçti; sıradaki aşamalarda bu davranışı özel ödül tasarımıyla doğal yürüyüşe dönüştürüp ardından kendi 3 boyutlu bipedal robot modelimize ve gerçek donanıma aktarıyoruz.
 
+## Yürüyüş Karşılaştırması (v1 ve v2)
+
+| v1 Referans (Varsayılan Ödül — Tek Ayak Zıplama) | v2 Ödül Şekillendirme (İki Ayak Yürüyüş) |
+| :---: | :---: |
+| ![v1 tek ayak zıplama](assets/v1_baseline_hopping.gif) | *Geliştirme aşamasında (`01b`)* |
+
 ## Proje Yol Haritası
 - [x] **01a — Pi 5 Donanım Testi ve Ödül Sömürüsü Referansı (`Walker2d-v5`)**: Pi 5 üzerinde 4 çekirdekli headless PPO hattı ve tek ayakla zıplama (reward hacking) analizi.
 - [ ] **01b — Ödül Şekillendirme (`Walker2d-v5` v2)**: Tek ayakla zıplamayı engelleyip iki ayağı sırayla kullandıran özel Gymnasium sarıcısı (v1 ve v2 karşılaştırması).
@@ -29,7 +35,7 @@ Projenin bir diğer ayırt edici yanı, yapay zeka eğitimlerinin büyük sunucu
 | :--- | :--- |
 | **Toplam Adım Sayısı** | `800.768` (`391` iterasyon) |
 | **Veri Toplama (Rollout) Ayarı** | `n_envs=4`, `n_steps=512` (güncelleme başı `2.048` adım), `batch_size=64` |
-| **Öğrenme Oranı (Learning Rate)** | Doğrusal azalma `3e-4` -> `3e-5` |
+| **Öğrenme Oranı (Learning Rate)** | Doğrusal azalma `3e-4` → `3e-5` |
 | **Entropi / KL Koruması** | `ent_coef=0.002`, `target_kl=0.03`, `clip_range=0.2` |
 | **Pi 5 Üzerindeki Hız** | **~727 FPS** (**18 dk 19 sn** içinde tamamlandı) |
 | **Final `ep_rew_mean` (1000 adım sınırı)** | **~2.370** (tepe **~2.530**), `ep_len_mean ~601` |
@@ -37,7 +43,7 @@ Projenin bir diğer ayırt edici yanı, yapay zeka eğitimlerinin büyük sunucu
 | **Gözlemlenen Yürüyüş** | Yüksek hızlı **tek ayak zıplama** (sol bacak denge için pasif kalıyor) |
 
 ### Temel Mühendislik Bulgusu: Ödül Sömürüsü (Reward Hacking)
-Eğitim metrikleri son derece temiz yakınsadı (`approx_kl ~0.008–0.015`, `std: 1.0 -> 0.392`), ancak 3D görsel incelemede modelin `Walker2d-v5`'in varsayılan ödül fonksiyonunu (`healthy_reward + forward_velocity - 0.001 * ctrl_cost`) sömürdüğü görüldü. İki ayağın sırayla yere basması ve simetri açıkça ödüllendirilmediği için PPO, iki bacağı koordine etmek yerine tek ayak üzerinde hızla sekmenin dengede kalmak açısından daha kolay olduğunu keşfetti.
+Eğitim metrikleri son derece temiz yakınsadı (`approx_kl ~0.008–0.015`, `std: 1.0 → 0.392`), ancak 3D görsel incelemede modelin `Walker2d-v5`'in varsayılan ödül fonksiyonunu (`healthy_reward + forward_velocity - 0.001 * ctrl_cost`) sömürdüğü görüldü. İki ayağın sırayla yere basması ve simetri açıkça ödüllendirilmediği için PPO, iki bacağı koordine etmek yerine tek ayak üzerinde hızla sekmenin dengede kalmak açısından daha kolay olduğunu keşfetti.
 
 **Sıradaki Deney (`v2_bipedal_gait`):** Simetri, sırayla adım atma ve gövde dikliği kuralları ekleyen özel bir Gymnasium sarıcısı (wrapper) yazılıp v1 ile v2 yan yana kıyaslanacak.
 
