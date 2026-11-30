@@ -1,0 +1,7 @@
+torch
+stable-baselines3
+gymnasium[mujoco]
+mujoco
+tensorboard
+tqdm
+rich
