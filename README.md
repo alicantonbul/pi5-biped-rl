@@ -1,6 +1,8 @@
+**English** | [Türkçe](README.tr.md)
+
 # Pi 5 Bipedal Robot — DRL Locomotion Lab
 
-End-to-end Deep Reinforcement Learning (**MuJoCo + Stable-Baselines3 PPO**) development repository targeting a custom 10-DoF bipedal robot. All training runs are executed headless on a **Raspberry Pi 5 (4 GB RAM, Ubuntu 24.04 Server)** and evaluated in 3D on an Ubuntu Desktop workstation.
+End-to-end Deep Reinforcement Learning (**MuJoCo + Gymnasium + Stable-Baselines3 PPO**) development repository targeting a custom 10-DoF bipedal robot. All training runs are executed headless on a **Raspberry Pi 5 (4 GB RAM, Ubuntu 24.04 Server)** and evaluated in 3D on an Ubuntu Desktop workstation.
 
 ## Project Roadmap
 - [x] **01a — Pi 5 Benchmark & Reward Hacking Baseline (`Walker2d-v5`)**: 4-core headless PPO pipeline on Pi 5 and analysis of single-leg hopping exploit.
